@@ -30,6 +30,14 @@ test('the grammar parses flags and values, numbers as numbers', () => {
   assert.equal(grammar.posOf(el), 9);
 });
 
+test('the generated marker: one attribute, apart from the grammar, valued by the pseudo it was made from', () => {
+  assert.equal(grammar.GENERATED_ATTRIBUTE, 'data-beltype-generated');
+  assert.notEqual(grammar.GENERATED_ATTRIBUTE, grammar.ATTRIBUTE);
+  assert.ok(!grammar.isReserved(grammar.GENERATED_ATTRIBUTE), 'its own attribute, not a spelling of data-beltype');
+  assert.deepEqual(grammar.GENERATED_PSEUDOS, ['before', 'after', 'marker']);
+  assert.ok(Object.isFrozen(grammar.GENERATED_PSEUDOS));
+});
+
 test('one MIME table, no charset parameter', () => {
   assert.equal(contentType('a/b.css'), 'text/css');
   assert.equal(contentType('x.unknown-ext'), 'application/octet-stream');

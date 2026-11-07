@@ -25,6 +25,15 @@ export const TRANSFORM = 'transform';
 /** The words the belt writes and their kinds, which the engine's registry must declare the same (the pin in `test/data-beltype.test.js`). */
 export const BELT_WORDS = Object.freeze([{ name: POS_KEY, kind: 'value' }, { name: TRANSFORM, kind: 'flag' }]);
 
+/** The attribute a printer's preparation sets on every element it makes from generated content, so a reader of an element's text can tell that element from the author's (ruled 2026-11-07: GCPM's `content()` is the element's text without its pseudo-elements). Its value is a {@link GeneratedPseudo}. */
+export const GENERATED_ATTRIBUTE = 'data-beltype-generated';
+
+/** The pseudo-element a generated element was made from: `before` and `after` (a quote mark is made inside one of these), and `marker`, a list item's. */
+export type GeneratedPseudo = 'before' | 'after' | 'marker';
+
+/** Every {@link GeneratedPseudo}, in a frozen list. */
+export const GENERATED_PSEUDOS: readonly GeneratedPseudo[] = Object.freeze(['before', 'after', 'marker']);
+
 /** Is this attribute name the reserved one — `data-beltype` as markdown, a directive or hast spells it (`dataBeltype`, any case, hyphens or none)? */
 export const isReserved = (name: string): boolean => name.toLowerCase().replace(/-/g, '') === 'databeltype';
 

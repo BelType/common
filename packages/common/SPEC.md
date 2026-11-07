@@ -17,6 +17,7 @@ Common is the floor BelType's packages stand on: what more than one of them need
 2. This module is the grammar over the attribute's string value, a set of wrappers over anything with `getAttribute`, `setAttribute` and `removeAttribute`, and the words the belt writes: `pos` (a value, the source line) and `transform` (a flag).
 3. A writer reads, modifies and writes; it never assigns the whole value. A value left with no word is the empty string, which a writer turns into no attribute.
 4. Cicero keeps its own registry of the words the engine writes. The two must agree on the attribute, the belt's words and their kinds, and the parse of every value; Cicero's tests pin it.
+5. A printer's preparation marks every element it makes from generated content with its own attribute, `data-beltype-generated`, outside the grammar, whose value is the pseudo-element it was made from: `before`, `after` or `marker` (a quote mark is made inside a `before` or an `after`). A reader of an element's text, as `content()` is, skips such an element, as GCPM's `content()` reads the element's text without its pseudo-elements. The module exports the name, `GENERATED_ATTRIBUTE`, and the values, `GeneratedPseudo` and `GENERATED_PSEUDOS`.
 
 ## Article 4. MIME
 

@@ -8,8 +8,8 @@ Common is the floor BelType's packages stand on: what more than one of them need
 
 ## Article 2. Errors
 
-1. Every error BelType throws on purpose is a `BelTypeError` or one of its three subclasses: `ConfigError` (the cascade's refusals, a reference nothing serves, a key misused), `ValidationError` (an input refused at a door) and `BuildError` (the build failed, or an engine cannot honour a seam member).
-2. An error carries its `name`, its message and, on the root class alone, an optional `code` from the closed union `BelTypeErrorCode`. A falsy code leaves no `code` property at all. No other state, until a consumer needs it and its reader arrives in the same change.
+1. Every error BelType throws on purpose is a `BelTypeError` or one of its four subclasses: `ConfigError` (the cascade's refusals, a reference nothing serves, a key misused), `ValidationError` (an input refused at a door), `BuildError` (the build failed, or an engine cannot honour a seam member) and `FlagError` (a flag refused at its table, Article 6).
+2. An error carries its `name`, its message and, on the root class alone, an optional `code` from the closed union `BelTypeErrorCode`. A falsy code leaves no `code` property at all. `FlagError` alone carries two more fields: `owner`, the name of the table that refused, and `flag`, the flag it refused. No other state, until a consumer needs it and its reader arrives in the same change.
 
 ## Article 3. The `data-beltype` grammar
 
@@ -26,3 +26,10 @@ One table maps a file's extension to its media type, with no `charset` parameter
 ## Article 5. Realms
 
 The modules run in node, a browser tab and a print frame alike. No module imports anything except `mime`, which imports `path`. The layering test enforces it.
+
+## Article 6. Flags
+
+1. A package declares its flags in one table. A row names a flag, every value it accepts (or `null`, where it takes a positive finite number) and its default. `defineFlags(owner, table)` answers the owner, the table, the defaults, `resolve` and `parse`.
+2. `resolve` takes the flags given and answers every flag: a given value where there is one, the default elsewhere. A value given as `undefined` counts as not given.
+3. `parse` turns a command-line string into a flag's value: the accepted value whose `String()` is the string, or, where the row takes a number, the string read as a number.
+4. Both refuse a name the table does not hold and a value outside its row: a value not among the accepted ones, or anything but a positive finite number where the row takes a number. A refusal is a `FlagError`, and its message begins with the owner: an unknown name is answered with the names the table holds, and a value outside its row with what the row takes and the value given, quoted as it was typed where it came through `parse`.

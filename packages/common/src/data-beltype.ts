@@ -1,9 +1,9 @@
 /**
- * The belt's side of the `data-beltype` grammar (*one grammar in common*, 2026-10-11; `.claude/plans/cicero-optimisation/data-beltype.md`).
+ * The belt's side of the `data-beltype` grammar (*one grammar in common*, 2026-10-11; the BelType monorepo's `.claude/plans/cicero-optimisation/data-beltype.md`, github.com/egildo/beltype).
  *
- * BelType marks an element in one attribute, `data-beltype`, a space-separated list of WORDS: a flag (`split`) or a value written `key:value` (`pos:135`). This module is the grammar over the attribute's STRING value, a thin set of wrappers that apply it to anything with `getAttribute`/`setAttribute`/`removeAttribute` (a DOM element, a test double), one helper for a hast `properties` object, and the words the BELT writes (`pos`, `transform`). It is the one copy that core, the editing tools' tab and Caster share (see CHANGELOG 2026-10-11).
+ * BelType marks an element in one attribute, `data-beltype`, a space-separated list of WORDS: a flag (`split`) or a value written `key:value` (`pos:135`). This module is the grammar over the attribute's STRING value, a thin set of wrappers that apply it to anything with `getAttribute`/`setAttribute`/`removeAttribute` (a DOM element, a test double), one helper for a hast `properties` object, and the words the BELT writes (`pos`, `transform`). It is the one copy that core, the editing tools' tab and Caster share (see the BelType monorepo's CHANGELOG at github.com/egildo/beltype, 2026-10-11).
  *
- * **The engine keeps its own registry** (`engine-cicero/src/data-beltype.js`), because the engine's `src/` imports nothing. `test/data-beltype.test.js` pins the two equal: the attribute, the belt's words and their kinds, and the parse of a table of sample values. The engine's registry owns every word the ENGINE writes; this module owns the grammar and the belt's two.
+ * **The engine keeps its own registry** (`src/data-beltype.ts` of codeberg.org/BelType/cicero), because the engine's `src/` imports nothing. Cicero's `test/common-agreement.test.ts` pins the two equal: the attribute, the belt's words and their kinds, and the parse of a table of sample values. The engine's registry owns every word the ENGINE writes; this module owns the grammar and the belt's two.
  *
  * Zero imports, no DOM types: every function here runs in node, a tab and a print frame alike.
  *
@@ -22,7 +22,7 @@ export const POS_SELECTOR = '[data-beltype*="pos:"]';
 /** The flag on the site engine's JSON binding block (`<script type="application/json">`). */
 export const TRANSFORM = 'transform';
 
-/** The words the belt writes and their kinds, which the engine's registry must declare the same (the pin in `test/data-beltype.test.js`). */
+/** The words the belt writes and their kinds, which the engine's registry must declare the same (the pin in Cicero's `test/common-agreement.test.ts`). */
 export const BELT_WORDS = Object.freeze([{ name: POS_KEY, kind: 'value' }, { name: TRANSFORM, kind: 'flag' }]);
 
 /** The attribute a printer's preparation sets on every element it makes from generated content, so a reader of an element's text can tell that element from the author's (ruled 2026-11-07: GCPM's `content()` is the element's text without its pseudo-elements). Its value is a {@link GeneratedPseudo}. */

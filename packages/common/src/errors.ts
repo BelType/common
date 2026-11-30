@@ -10,7 +10,7 @@
  * @packageDocumentation
  */
 
-/** The kinds a bare {@link BelTypeError} names in `code` — the closed union of every code thrown today (grepped 2026-09-21, all of them in the BelType monorepo's `packages/core/src`, github.com/egildo/beltype): `'circular-include'` and `'include'` from `plugins/include.js`, `'not-found'` from `pipeline.js`, `'parse'` from `frontmatter.js`, `'plugin'` from `plugin-loader.js` and `processor-factory.js`. A new code joins this union in the change that first throws it; the three named subclasses carry none. */
+/** The kinds a bare {@link BelTypeError} names in `code` — the closed union of every code thrown today (grepped 2026-09-21, all of them in the BelType monorepo's `packages/core/src`, github.com/egildo/beltype): `'circular-include'` and `'include'` from `plugins/include.js`, `'not-found'` from `pipeline.js`, `'parse'` from `frontmatter.js`, `'plugin'` from `plugin-loader.js` and `processor-factory.js`. A new code joins this union in the change that first throws it; the four named subclasses carry none. */
 export type BelTypeErrorCode = 'circular-include' | 'include' | 'not-found' | 'parse' | 'plugin';
 
 /** The root of the hierarchy, and the one class that may carry a `code` — thrown bare, with a kind from {@link BelTypeErrorCode}. */

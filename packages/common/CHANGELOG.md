@@ -6,6 +6,7 @@
 - **SPEC Article 1 amended**: the floor holds four modules (`errors`, `data-beltype`, `flags`, `mime`; it said three, stale since `flags`), and the repository holds other packages beside it, each with its own `SPEC.md`. The repository is now a pnpm workspace and this package lives in `packages/common`; a release is a tag `common-vX.Y.Z`. No code change.
 - **SPEC Article 2 amended, Article 6 added**: Article 2 named three error subclasses and no state beyond `code`, stale since 0.1.2; it now names `FlagError` as the fourth and its two fields, `owner` and `flag`. Article 6 is the `flags` module, which had no article: the table, `resolve`, `parse` and their refusals, as the code does them. No code change.
 - **The release workflow can publish this package.** The root `package.json` named `packageManager: pnpm@10.29.3` while the workflow asks `pnpm/action-setup` for version 10, and the action refuses two versions, so a `common-v` tag stopped at the pnpm step before publishing. The line is gone; the workflow's version stands.
+- **The source headers cite where things live now.** The decision record is in `codeberg.org/BelType/decisions`, the engine's registry and the test that pins it to this grammar are in `codeberg.org/BelType/cicero` (`src/data-beltype.ts`, `test/common-agreement.test.ts`), and the dated CHANGELOG entries, the plan and `packages/core/src` are named as the BelType monorepo's, at `github.com/egildo/beltype`. Comments only: the build with comments removed is byte for byte the same.
 
 ## 0.1.2 — 2026-11-03
 

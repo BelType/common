@@ -1,5 +1,5 @@
 /**
- * `mime.js` — MIME types, one table, one answer on every path (see CHANGELOG 2026-10-17).
+ * `mime.js` — MIME types, one table, one answer on every path (see the BelType monorepo's CHANGELOG at github.com/egildo/beltype, 2026-10-17).
  *
  * @packageDocumentation
  */

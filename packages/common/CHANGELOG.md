@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 — 2026-12-01
 
 - **`@beltype/common/data-beltype` names the generated marker**: `GENERATED_ATTRIBUTE`, `data-beltype-generated`, the attribute a printer's preparation sets on every element it makes from generated content, and its values, the type `GeneratedPseudo` (`before`, `after`, `marker`) and the frozen list `GENERATED_PSEUDOS`. Caster sets it and Cicero's `content()` skips what carries it, so a running head set from a heading whose `::before` Caster made real reads the heading without its number (ruling of 2026-11-07). SPEC Article 3 gains clause 5. Until both pin a release that has it, each spells the literal in one constant citing this export.
 - **SPEC Article 1 amended**: the floor holds four modules (`errors`, `data-beltype`, `flags`, `mime`; it said three, stale since `flags`), and the repository holds other packages beside it, each with its own `SPEC.md`. The repository is now a pnpm workspace and this package lives in `packages/common`; a release is a tag `common-vX.Y.Z`. No code change.

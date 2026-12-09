@@ -38,7 +38,8 @@
     "build": "tsc -p tsconfig.build.json",
     "check": "tsc -p tsconfig.json",
     "test": "node --test 'test/*.test.ts'",
-    "prepare": "tsc -p tsconfig.build.json"
+    "prepare": "tsc -p tsconfig.build.json",
+    "prerelease": "pnpm run build && pnpm run check && pnpm test"
   },
   "devDependencies": {
     "@types/node": "^22",
